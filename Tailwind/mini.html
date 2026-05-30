@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Player</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-black flex items-center justify-center min-h-screen p-5">
+  <div class="w-full max-w-md bg-gray-900 rounded-3xl shadow-2xl p-6 text-white">
+    <div class="flex justify-center mb-5">
+      <img id="cover" src="images/four.jpg" alt="Album cover"
+        class="w-56 h-56 rounded-full object-cover border-4 border-gray-700">
+    </div>
+
+    <!-- TITLE -->
+    <h1 id="songTitle" class="text-2xl font-bold text-center" style="font-family:'Syne',sans-serif;">Lover Song</h1>
+    <p id="artistName" class="text-gray-400 text-center mt-1 mb-5">Sean Roldan</p>
+
+    <!-- PROGRESS -->
+    <input type="range" id="progress" value="0" min="0" max="100" step="0.1" class="w-full mb-1">
+    <div class="flex justify-between text-xs text-gray-400 mb-5">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="flex justify-center items-center gap-6 mb-6">
+      <button id="prevBtn"
+        class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-lg hover:bg-gray-700 hover:scale-110 transition-all">
+        <i class="fa-solid fa-backward"></i>
+      </button>
+      <button id="playBtn"
+        class="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center text-2xl hover:bg-red-600 hover:scale-105 transition-all">
+        <i id="playIcon" class="fa-solid fa-play"></i>
+      </button>
+      <button id="nextBtn"
+        class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center text-lg hover:bg-gray-700 hover:scale-110 transition-all">
+        <i class="fa-solid fa-forward"></i>
+      </button>
+    </div>
+
+    <!-- VOLUME -->
+    <div class="flex items-center gap-3 mb-6 text-gray-400">
+      <i class="fa-solid fa-volume-high"></i>
+      <input type="range" id="volume" min="0" max="1" step="0.05" value="1" class="w-full">
+    </div>
+
+    <!-- PLAYLIST -->
+    <div id="playlist" class="space-y-3"></div>
+  </div>
+  <audio id="audio"></audio>
+<script src="mini.js"></script>
+</body>
+</html>
